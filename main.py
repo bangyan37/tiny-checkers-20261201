@@ -7,7 +7,7 @@ for i in range(32):
   n.append(a*4+b//2 if 0<=a<8 and 0<=b<8 else -1)
   j.append(a2*4+b2//2 if 0<=a2<8 and 0<=b2<8 else -1)
  N.append(n);J.append(j)
-MP=(4,6,6,4,6,8,8,6,8,10,10,8,12,14,14,12,18,20,20,18,26,28,28,26,38,40,40,38,0,0,0,0)
+MP=(4,6,6,4,6,8,8,6,8,10,10,8,12,14,14,12,18,20,20,18,30,32,32,30,46,48,48,46,0,0,0,0)
 MR=[(7-i//4)*4+i%4 for i in range(32)]
 V=(0,100,285,100,285)
 TT={};KIL={};HIS={};ND=[0];LIM=30000
@@ -60,11 +60,7 @@ def qs(b,s,a,be,ply,nc):
  if ND[0]>LIM:raise A
  mv=gen(b,s)
  if not mv:return -99999+ply
- if not mv[0][1]:
-  v=ev(b)
-  if v>40:v-=(v-40)*nc//60
-  elif v<-40:v+=(0-v-40)*nc//60
-  return v if s<1 else -v
+ if not mv[0][1]:return ev(b) if s<1 else -ev(b)
  mv.sort(key=lambda m:-sum(V[b[x]] for x in m[1]))
  best=-10**9
  for m in mv:
